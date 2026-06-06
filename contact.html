@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/x-icon" href="favicons/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/favicon-180x180.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO -->
+  <meta name="description" content="Get in touch with BC Power Controls for product enquiries, sourcing requirements, investor questions, or general messages.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bcpowercontrols.com/contact.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BC Power Controls Limited">
+  <meta property="og:title" content="Contact — BC Power Controls">
+  <meta property="og:description" content="Get in touch with BC Power Controls for product enquiries, sourcing requirements, investor questions, or general messages.">
+  <meta property="og:url" content="https://bcpowercontrols.com/contact.html">
+  <meta property="og:image" content="https://bcpowercontrols.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="BC Power Controls Limited">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact — BC Power Controls">
+  <meta name="twitter:description" content="Get in touch with BC Power Controls for product enquiries, sourcing requirements, investor questions, or general messages.">
+  <meta name="twitter:image" content="https://bcpowercontrols.com/og-image.jpg">
+  <meta name="twitter:image:alt" content="BC Power Controls Limited">
+  <title>Contact — BC Power Controls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:      #0a0b0d;
+      --ink-2:    #111317;
+      --ink-3:    #181b20;
+      --panel:    #1d2127;
+      --line:     rgba(255,255,255,0.08);
+      --line-2:   rgba(255,255,255,0.14);
+      --text:     #e6e7ea;
+      --text-2:   #b4b7bd;
+      --text-3:   #7b7f87;
+      --text-4:   #53575e;
+      --copper:   #c8784a;
+      --copper-hi:#e5a07a;
+      --copper-lo:#7a3e22;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ink);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 68px; display: grid;
+      grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 0 96px;
+      transition: background 0.3s, border-color 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    .site-nav.scrolled {
+      background: rgba(10,11,13,0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--line);
+    }
+    .nav-logo a { display: block; line-height: 0; }
+    .nav-logo img { height: 34px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 0; list-style: none; }
+    .nav-links a {
+      display: block; font-family: 'Space Grotesk', sans-serif;
+      font-size: 14.5px; font-weight: 400; color: var(--text-3);
+      text-decoration: none; padding: 6px 16px; border-radius: 6px;
+      transition: color 0.18s, background 0.18s;
+    }
+    .nav-links a:hover { color: var(--copper-hi); background: rgba(200,120,74,0.08); }
+    .nav-links a.active { color: var(--copper-hi); }
+
+    /* ── INVESTORS NAV DROPDOWN ── */
+    .nav-investors { position: relative; }
+    .nav-links li.nav-investors > a { display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+    .nav-chevron { display: inline-block; width: 0; height: 0; border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; border-top: 4px solid currentColor; opacity: 0.5; transition: transform 0.2s; flex-shrink: 0; }
+    .nav-investors:hover > a .nav-chevron,
+    .nav-investors.open > a .nav-chevron { transform: rotate(180deg); }
+    .investors-dropdown {
+      position: absolute; top: 100%; left: 50%; margin-top: 1px;
+      transform: translateX(-50%); width: 680px;
+      background: #0d0f12; border: 1px solid rgba(255,255,255,0.1); border-top: 2px solid var(--copper);
+      border-radius: 0 0 8px 8px; padding: 20px 28px 22px;
+      flex-direction: column; display: none; z-index: 10;
+    }
+    .nav-investors:hover .investors-dropdown,
+    .nav-investors.open .investors-dropdown { display: flex; }
+    .idd-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 36px; }
+    .idd-col { display: flex; flex-direction: column; }
+    .investors-dropdown .idd-col-header {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--copper); text-decoration: none; padding: 0;
+      margin-bottom: 10px; padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255,255,255,0.1); border-radius: 0; transition: color 0.15s;
+    }
+    .investors-dropdown .idd-col-header:hover { color: var(--copper-hi); background: transparent; }
+    .idd-label {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .idd-group ul { list-style: none; }
+    .investors-dropdown a:not(.idd-col-header):not(.idd-footer-link) {
+      display: block; font-size: 13.5px; font-weight: 400;
+      color: rgba(230,231,234,0.62); text-decoration: none;
+      padding: 4px 0; transition: color 0.15s; line-height: 1.4;
+    }
+    .investors-dropdown a:not(.idd-col-header):not(.idd-footer-link):hover { color: var(--copper-hi); }
+    .idd-footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .investors-dropdown .idd-footer-link {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--copper); text-decoration: none; padding: 0; transition: color 0.15s;
+    }
+    .investors-dropdown .idd-footer-link:hover { color: var(--copper-hi); background: transparent; }
+
+    .nav-right { display: flex; justify-content: flex-end; gap: 10px; }
+    .nav-cta {
+      display: inline-flex; align-items: center;
+      padding: 7px 18px; border-radius: 999px; border: 1px solid var(--copper);
+      font-size: 14px; font-weight: 500; color: var(--copper-hi); text-decoration: none;
+      background: rgba(200,120,74,0.12); transition: background 0.18s, border-color 0.18s;
+    }
+    .nav-cta:hover { background: rgba(200,120,74,0.22); border-color: var(--copper-hi); }
+    /* ── SHARED ── */
+    .grid-bg { position: relative; }
+    .grid-bg::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right,  rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 90% 70% at 50% 50%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 50%, #000 40%, transparent 100%);
+    }
+    .vignette::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 100% 80% at 50% 100%, rgba(0,0,0,0.5), transparent 60%);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--text-3);
+    }
+    .eyebrow .dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--copper); box-shadow: 0 0 10px rgba(200,120,74,0.8); flex-shrink: 0;
+    }
+    .section-title {
+      font-weight: 500; font-size: clamp(32px, 4vw, 54px);
+      line-height: 1.05; letter-spacing: -0.022em; color: #f3f4f6; margin-top: 18px;
+    }
+    .copper-text {
+      background: linear-gradient(180deg, #f5c9a8 0%, #c8784a 65%, #7a3e22 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .chrome-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 15%,
+        rgba(200,120,74,0.5) 50%, rgba(255,255,255,0.1) 85%, transparent 100%);
+    }
+
+    /* ── CONNECT / FORM ── */
+    .connect-section {
+      position: relative;
+      padding: 148px 96px 120px;
+      background: radial-gradient(ellipse 130% 90% at 50% 0%, #171a1f 0%, #0b0c0f 55%, #060708 100%);
+      overflow: hidden;
+    }
+    .connect-section.grid-bg::before {
+      background-image: repeating-linear-gradient(
+        60deg,
+        rgba(255,255,255,0.1) 0px,
+        rgba(255,255,255,0.1) 1px,
+        transparent 1px,
+        transparent 44px
+      );
+      background-size: auto;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 100%);
+    }
+    .connect-inner { position: relative; z-index: 1; }
+    .connect-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; margin-top: 56px; align-items: start;
+    }
+    .connect-title {
+      font-size: clamp(36px, 4.5vw, 60px); font-weight: 500;
+      line-height: 0.95; letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #f6f7f9 0%, #c9ced5 42%, #51555b 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-top: 20px;
+    }
+    .connect-title .cu {
+      background: linear-gradient(180deg, #f5c9a8 0%, #c8784a 55%, #6b351d 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .connect-sub { font-size: 15px; color: var(--text-2); font-weight: 300; line-height: 1.65; margin-top: 24px; max-width: 420px; }
+    .connect-info { display: flex; flex-direction: column; gap: 0; margin-top: 40px; border-top: 1px solid rgba(200,120,74,0.3); }
+    .connect-info-item { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(200,120,74,0.3); }
+    .connect-info-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--copper-hi); width: 80px; flex-shrink: 0; }
+    .connect-info-val { font-size: 14px; color: var(--text-2); }
+    .connect-info-val a { color: inherit; text-decoration: none; transition: color 0.15s; }
+    .connect-info-val a:hover { color: var(--copper-hi); }
+    .connect-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-result { display: none; padding: 12px 16px; border-radius: 6px; font-size: 14px; font-weight: 400; }
+    .form-result.success { display: block; background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.25); color: #4ade80; }
+    .form-result.error { display: block; background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.25); color: #f87171; }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-4); }
+    .form-input, .form-textarea {
+      background: var(--ink-2); border: 1px solid var(--copper);
+      border-radius: 6px; padding: 12px 16px;
+      font-family: 'Space Grotesk', sans-serif; font-size: 14px;
+      color: var(--text); outline: none; width: 100%; transition: border-color 0.18s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: rgba(200,120,74,0.5); }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-4); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .btn-submit {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px; border-radius: 4px; cursor: pointer;
+      background: linear-gradient(180deg, rgba(200,120,74,0.28), rgba(122,62,34,0.2));
+      border: 1px solid rgba(200,120,74,0.45);
+      font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500;
+      color: var(--copper-hi); width: 100%; justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-submit:hover { border-color: rgba(200,120,74,0.7); background: linear-gradient(180deg, rgba(200,120,74,0.38), rgba(122,62,34,0.28)); }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      position: relative; padding: 64px 96px;
+      background: #060708; border-top: 1px solid; border-image: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.14) 15%, rgba(200,120,74,0.5) 50%, rgba(255,255,255,0.14) 85%, transparent 100%) 1;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; }
+    .footer-brand img { height: 36px; width: auto; margin-bottom: 16px; }
+    .footer-tagline { font-size: 14px; color: var(--text-3); line-height: 1.65; font-weight: 300; max-width: 280px; }
+    .footer-heading {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      letter-spacing: 0.26em; text-transform: uppercase; color: var(--copper-hi); margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { font-size: 14px; color: var(--text-3); text-decoration: none; transition: color 0.18s; }
+    .footer-links a:hover { color: var(--text-2); }
+    .footer-contact-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 13.5px; color: var(--text-3); line-height: 1.55; font-weight: 300; margin-bottom: 12px;
+    }
+    .footer-contact-item svg { flex-shrink: 0; margin-top: 2px; opacity: 0.5; }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 40px; margin-top: 48px; border-top: 1px solid var(--line);
+    }
+    .footer-copy { font-size: 12px; color: var(--text-4); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .connect-section, .site-footer { padding-left: 52px; padding-right: 52px; }
+      .connect-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+    @media (max-width: 700px) {
+      .site-nav { padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+      .nav-links { display: none; }
+      .connect-section, .site-footer { padding-left: 24px; padding-right: 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* ── MOBILE NAV ── */
+    .nav-right { gap: 10px; }
+    .nav-icon-btn {
+      display: none; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      border: 1px solid rgba(200,120,74,0.5); color: var(--copper-hi);
+      background: rgba(200,120,74,0.1); text-decoration: none;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .nav-icon-btn:hover { background: rgba(200,120,74,0.22); border-color: var(--copper-hi); }
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center;
+      gap: 5px; cursor: pointer; padding: 7px 6px; background: none;
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+      color: var(--text-3); flex-shrink: 0;
+      transition: border-color 0.18s, background 0.18s, color 0.18s;
+    }
+    .nav-hamburger:hover { border-color: var(--copper); background: rgba(200,120,74,0.08); color: var(--copper-hi); }
+    .nav-hamburger span { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; }
+    .mobile-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      z-index: 299; opacity: 0; pointer-events: none; transition: opacity 0.35s;
+    }
+    .mobile-overlay.open { opacity: 1; pointer-events: all; }
+    .mobile-nav {
+      position: fixed; top: 0; right: 0; width: 280px; height: 100dvh;
+      background: rgba(10,11,13,0.97);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-left: 1px solid rgba(255,255,255,0.08);
+      z-index: 300; transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; flex-direction: column; overflow-y: auto;
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.07); flex-shrink: 0;
+    }
+    .mobile-nav-logo { height: 26px; width: auto; }
+    .mobile-nav-close {
+      background: none; border: none; cursor: pointer; color: var(--text-3);
+      padding: 6px; display: flex; align-items: center; border-radius: 6px;
+      transition: color 0.18s, background 0.18s;
+    }
+    .mobile-nav-close:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .mobile-nav-links { display: flex; flex-direction: column; flex: 1; padding: 8px 0; }
+    .mobile-nav-links a {
+      font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 400;
+      color: var(--text-2); text-decoration: none;
+      padding: 15px 24px; border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: color 0.18s, background 0.18s, padding-left 0.2s;
+    }
+    .mobile-nav-links a:first-child { border-top: 1px solid rgba(255,255,255,0.04); }
+    .mobile-nav-links a:hover { color: var(--copper-hi); background: rgba(200,120,74,0.07); padding-left: 30px; }
+    .mobile-nav-links a.active { color: var(--copper-hi); }
+    .mobile-nav-cta { padding: 20px; flex-shrink: 0; }
+    .mobile-nav-cta a {
+      display: block; text-align: center; padding: 13px 24px; border-radius: 6px;
+      border: 1px solid rgba(200,120,74,0.4); background: rgba(200,120,74,0.1);
+      color: var(--copper-hi); font-weight: 500; font-size: 15px;
+      font-family: 'Space Grotesk', sans-serif; text-decoration: none;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .mobile-nav-cta a:hover { background: rgba(200,120,74,0.2); border-color: rgba(200,120,74,0.6); }
+    @media (max-width: 700px) { .nav-hamburger { display: flex; } .nav-icon-btn { display: inline-flex; } .nav-cta { display: none; } }
+
+    /* ── PAGE TRANSITIONS ── */
+    #swup { transition: opacity 0.35s ease; }
+    html.is-animating #swup { opacity: 0; }
+  </style>
+</head>
+<body>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<aside class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-header">
+    <img src="bonlon-logo-200px.png" alt="BC Power Controls" class="mobile-nav-logo">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="trading.html">Trading</a>
+    <a href="investors.html">Investors</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+  <div class="mobile-nav-cta">
+    <a href="contact.html">Contact us →</a>
+  </div>
+</aside>
+
+<!-- ── NAVIGATION ── -->
+<nav class="site-nav">
+  <div class="nav-logo">
+    <a href="index.html"><img src="bonlon-logo-200px.png" alt="BC Power Controls Limited"></a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="trading.html">Trading</a></li>
+    <li class="nav-investors">
+      <a href="investors.html">Investors <span class="nav-chevron"></span></a>
+      <div class="investors-dropdown">
+        <div class="idd-cols">
+          <div class="idd-col">
+            <a href="investors.html" class="idd-col-header">Investor Relations <span>→</span></a>
+            <div class="idd-label">Financial Reporting</div>
+            <div class="idd-group"><ul>
+              <li><a href="investors.html#financial-results">Financial Results</a></li>
+              <li><a href="investors.html#annual-reports">Annual Report</a></li>
+              <li><a href="investors.html#subsidiary-results">Financial Results for Subsidiaries</a></li>
+              <li><a href="investors.html#annual-return">Annual Return</a></li>
+            </ul></div>
+          </div>
+          <div class="idd-col">
+            <div class="idd-label">Corporate Governance</div>
+            <div class="idd-group"><ul>
+              <li><a href="investors.html#corporate-governance">Corporate Governance Report</a></li>
+              <li><a href="investors.html#board-of-directors">Board of Directors &amp; Committees</a></li>
+              <li><a href="investors.html#policies">Policies</a></li>
+              <li><a href="investors.html#code-of-conduct">Code of Conduct</a></li>
+              <li><a href="investors.html#certificates-reports">Certificates &amp; Reports</a></li>
+            </ul></div>
+          </div>
+          <div class="idd-col">
+            <div class="idd-label">Shareholder Information</div>
+            <div class="idd-group"><ul>
+              <li><a href="investors.html#shareholders-list">Shareholders List</a></li>
+              <li><a href="investors.html#corporate-announcements">Corporate Announcements</a></li>
+              <li><a href="investors.html#general-meetings-postal-ballot">General Meetings &amp; Postal Ballot</a></li>
+              <li><a href="investors.html#board-meetings">Notice &amp; Outcome of Board Meetings</a></li>
+              <li><a href="investors.html#newspaper-ads">Newspaper Advertisement</a></li>
+              <li><a href="investors.html#other-compliances">Other Compliances</a></li>
+            </ul></div>
+          </div>
+        </div>
+        <div class="idd-footer">
+          <a href="investors.html#reg46-disclosures" class="idd-footer-link">Disclosures required under Regulation 46 of SEBI <span>→</span></a>
+        </div>
+      </div>
+    </li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="contact.html" class="nav-cta">Contact us</a>
+    <a href="contact.html" class="nav-icon-btn" aria-label="Contact us">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="swup">
+
+<!-- ── CONNECT / ENQUIRY ── -->
+<section class="connect-section grid-bg vignette" id="enquiry">
+  <div class="connect-inner">
+    <div class="eyebrow" style="justify-content:center;"><span class="dot"></span>Get in Touch</div>
+    <div class="connect-grid">
+      <div class="connect-left">
+        <h2 class="connect-title">
+          Let's talk<br><span class="cu">power.</span>
+        </h2>
+        <p class="connect-sub">
+          Whether it's a product enquiry, a sourcing requirement, an investor question, or a general message — we'd like to hear from you.
+        </p>
+        <div class="connect-info">
+          <div class="connect-info-item">
+            <div class="connect-info-label">Email</div>
+            <div class="connect-info-val"><a href="mailto:info@bcpowercontrols.com">info@bcpowercontrols.com</a></div>
+          </div>
+          <div class="connect-info-item">
+            <div class="connect-info-label">Phone</div>
+            <div class="connect-info-val">[Phone — To Be Updated]</div>
+          </div>
+          <div class="connect-info-item">
+            <div class="connect-info-label">Hours</div>
+            <div class="connect-info-val">Mon – Sat, 10:00 – 18:00 IST</div>
+          </div>
+        </div>
+      </div>
+      <form class="connect-form" id="contactForm" novalidate>
+        <input type="hidden" name="access_key" value="947f86fc-d96d-4149-a870-129673702ec6">
+        <input type="hidden" name="subject" value="New enquiry — BC Power Controls website">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input class="form-input" type="text" name="name" placeholder="Rahul Sharma" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" name="email" placeholder="you@company.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" name="message" placeholder="Tell us what you're looking for…" required></textarea>
+        </div>
+        <div class="form-result" id="formResult"></div>
+        <button type="submit" class="btn-submit" id="formSubmit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="bonlon-logo-200px.png" alt="BC Power Controls">
+      <p class="footer-tagline">Supply, trading, and distribution of power control and electrical equipment. Listed on NSE &amp; BSE.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Contact us</div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>[Registered Office — To Be Updated]</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.59a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>[To Be Updated]</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>info@bcpowercontrols.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 BC Power Controls Ltd. All rights reserved.</span>
+    <span class="footer-copy">bcpowercontrols.com</span>
+  </div>
+</footer>
+
+</div><!-- /#swup -->
+
+<script>
+  const nav = document.querySelector('.site-nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+</script>
+<script>
+  (function() {
+    var hamburger = document.getElementById('navHamburger');
+    var overlay = document.getElementById('mobileOverlay');
+    var sidebar = document.getElementById('mobileNav');
+    var closeBtn = document.getElementById('mobileNavClose');
+    if (!hamburger) return;
+    function openNav()  { sidebar.classList.add('open');  overlay.classList.add('open');  document.body.style.overflow = 'hidden'; }
+    function closeNav() { sidebar.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow = ''; }
+    hamburger.addEventListener('click', openNav);
+    overlay.addEventListener('click', closeNav);
+    closeBtn.addEventListener('click', closeNav);
+  })();
+</script>
+<script>
+(function() {
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById('formSubmit');
+    const result = document.getElementById('formResult');
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    result.className = 'form-result';
+    result.textContent = '';
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: form.querySelector('[name="access_key"]').value,
+          subject: form.querySelector('[name="subject"]').value,
+          name: form.querySelector('[name="name"]').value,
+          email: form.querySelector('[name="email"]').value,
+          message: form.querySelector('[name="message"]').value,
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        result.className = 'form-result success';
+        result.textContent = 'Message sent. We\'ll be in touch shortly.';
+        form.reset();
+      } else {
+        throw new Error(data.message || 'Submission failed');
+      }
+    } catch (err) {
+      result.className = 'form-result error';
+      result.textContent = 'Something went wrong. Please email us directly at info@bcpowercontrols.com';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send Message →';
+    }
+  });
+})();
+</script>
+<script>
+(function() {
+  var wrap = document.querySelector('.nav-investors');
+  if (!wrap) return;
+  wrap.querySelector(':scope > a').addEventListener('click', function(e) {
+    e.preventDefault();
+    wrap.classList.toggle('open');
+  });
+  document.addEventListener('click', function(e) {
+    if (!wrap.contains(e.target)) wrap.classList.remove('open');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') wrap.classList.remove('open');
+  });
+  wrap.querySelectorAll('.investors-dropdown a').forEach(function(a) {
+    a.addEventListener('click', function() { wrap.classList.remove('open'); });
+  });
+})();
+</script>
+<script src="https://unpkg.com/swup@4/dist/Swup.umd.min.js"></script>
+<script src="https://unpkg.com/@swup/scripts-plugin@2/dist/SwupScriptsPlugin.umd.min.js"></script>
+<script>
+(function() {
+  if (window._swupInit) return;
+  window._swupInit = true;
+  var swup = new Swup({ plugins: [new SwupScriptsPlugin()] });
+  function updateNavActive() {
+    var page = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a, .mobile-nav-links a').forEach(function(a) {
+      a.classList.toggle('active', a.getAttribute('href') === page);
+    });
+  }
+  swup.hooks.on('page:view', function() {
+    window.scrollTo(0, 0);
+    updateNavActive();
+  });
+})();
+</script>
+</body>
+</html>

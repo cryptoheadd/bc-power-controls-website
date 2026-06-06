@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/x-icon" href="favicons/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/favicon-180x180.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO -->
+  <meta name="description" content="Investor relations, financial results, corporate governance, and shareholder information for BC Power Controls Limited — listed on BSE and NSE.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bcpowercontrols.com/investors.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BC Power Controls Limited">
+  <meta property="og:title" content="Investors — BC Power Controls">
+  <meta property="og:description" content="Investor relations, financial results, corporate governance, and shareholder information for BC Power Controls Limited — listed on BSE and NSE.">
+  <meta property="og:url" content="https://bcpowercontrols.com/investors.html">
+  <meta property="og:image" content="https://bcpowercontrols.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="BC Power Controls Limited">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Investors — BC Power Controls">
+  <meta name="twitter:description" content="Investor relations, financial results, corporate governance, and shareholder information for BC Power Controls Limited — listed on BSE and NSE.">
+  <meta name="twitter:image" content="https://bcpowercontrols.com/og-image.jpg">
+  <meta name="twitter:image:alt" content="BC Power Controls Limited">
+  <title>Investors — BC Power Controls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:      #0a0b0d;
+      --ink-2:    #111317;
+      --ink-3:    #181b20;
+      --panel:    #1d2127;
+      --line:     rgba(255,255,255,0.08);
+      --line-2:   rgba(255,255,255,0.14);
+      --text:     #e6e7ea;
+      --text-2:   #b4b7bd;
+      --text-3:   #7b7f87;
+      --text-4:   #53575e;
+      --copper:   #c8784a;
+      --copper-hi:#e5a07a;
+      --copper-lo:#7a3e22;
+      --steel:    #c9ced5;
+      --green:    #4ade80;
+      --red:      #f87171;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ink);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 68px; display: grid;
+      grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 0 96px;
+      transition: background 0.3s, border-color 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    .site-nav.scrolled {
+      background: rgba(10,11,13,0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--line);
+    }
+    .nav-logo a { display: block; line-height: 0; }
+    .nav-logo img { height: 34px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 0; list-style: none; }
+    .nav-links a {
+      display: block; font-family: 'Space Grotesk', sans-serif;
+      font-size: 14.5px; font-weight: 400; letter-spacing: 0;
+      color: var(--text-3); text-decoration: none;
+      padding: 6px 16px; border-radius: 6px;
+      transition: color 0.18s, background 0.18s;
+    }
+    .nav-links a:hover { color: var(--copper-hi); background: rgba(200,120,74,0.08); }
+    .nav-links a.active { color: var(--copper-hi); }
+
+    /* ── INVESTORS NAV DROPDOWN ── */
+    .nav-investors { position: relative; }
+    .nav-links li.nav-investors > a { display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+    .nav-chevron { display: inline-block; width: 0; height: 0; border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; border-top: 4px solid currentColor; opacity: 0.5; transition: transform 0.2s; flex-shrink: 0; }
+    .nav-investors:hover > a .nav-chevron,
+    .nav-investors.open > a .nav-chevron { transform: rotate(180deg); }
+    .investors-dropdown {
+      position: absolute; top: 100%; left: 50%; margin-top: 1px;
+      transform: translateX(-50%); width: 680px;
+      background: #0d0f12; border: 1px solid rgba(255,255,255,0.1); border-top: 2px solid var(--copper);
+      border-radius: 0 0 8px 8px; padding: 20px 28px 22px;
+      flex-direction: column; display: none; z-index: 10;
+    }
+    .nav-investors:hover .investors-dropdown,
+    .nav-investors.open .investors-dropdown { display: flex; }
+    .idd-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 36px; }
+    .idd-col { display: flex; flex-direction: column; }
+    .investors-dropdown .idd-col-header {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--copper); text-decoration: none; padding: 0;
+      margin-bottom: 10px; padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255,255,255,0.1); border-radius: 0; transition: color 0.15s;
+    }
+    .investors-dropdown .idd-col-header:hover { color: var(--copper-hi); background: transparent; }
+    .idd-label {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .idd-group ul { list-style: none; }
+    .investors-dropdown a:not(.idd-col-header):not(.idd-footer-link) {
+      display: block; font-size: 13.5px; font-weight: 400;
+      color: rgba(230,231,234,0.62); text-decoration: none;
+      padding: 4px 0; transition: color 0.15s; line-height: 1.4;
+    }
+    .investors-dropdown a:not(.idd-col-header):not(.idd-footer-link):hover { color: var(--copper-hi); }
+    .idd-footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .investors-dropdown .idd-footer-link {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--copper); text-decoration: none; padding: 0; transition: color 0.15s;
+    }
+    .investors-dropdown .idd-footer-link:hover { color: var(--copper-hi); background: transparent; }
+
+    .nav-right { display: flex; justify-content: flex-end; gap: 10px; }
+    .nav-cta {
+      display: inline-flex; align-items: center;
+      padding: 7px 18px; border-radius: 999px; border: 1px solid var(--copper);
+      font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500;
+      color: var(--copper-hi); text-decoration: none;
+      background: rgba(200,120,74,0.12); transition: background 0.18s, border-color 0.18s;
+    }
+    .nav-cta:hover { background: rgba(200,120,74,0.22); border-color: var(--copper-hi); }
+
+    /* ── SHARED ── */
+    .grid-bg { position: relative; }
+    .grid-bg::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right,  rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 90% 70% at 50% 50%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 50%, #000 40%, transparent 100%);
+    }
+    .vignette::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 100% 80% at 50% 100%, rgba(0,0,0,0.5), transparent 60%);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--text-3);
+    }
+    .eyebrow .dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--copper); box-shadow: 0 0 10px rgba(200,120,74,0.8); flex-shrink: 0;
+    }
+    .copper-text {
+      background: linear-gradient(180deg, #f5c9a8 0%, #c8784a 65%, #7a3e22 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .section-title {
+      font-weight: 500; font-size: clamp(32px, 4vw, 54px);
+      line-height: 1.05; letter-spacing: -0.022em; color: #f3f4f6; margin-top: 18px;
+    }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 148px 96px 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,120,74,0.08) 0%, transparent 70%),
+                  var(--ink);
+      overflow: hidden;
+    }
+    .page-hero-inner { position: relative; z-index: 1; }
+    .page-hero-sub {
+      margin-top: 20px; max-width: 600px;
+      font-size: 17px; line-height: 1.65; color: var(--text-2);
+    }
+    .page-hero-sub em { color: var(--text); font-style: normal; }
+
+    /* ── SHARE PRICE CARD ── */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 64px;
+      align-items: center;
+    }
+    .price-strip { margin-top: 0; }
+    .investors-price-card {
+      border: 1px solid rgba(200,120,74,0.3);
+      padding: 28px 32px 24px;
+      background: rgba(10,11,13,0.15);
+      border-radius: 14px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .ipc-top { display: flex; align-items: center; margin-bottom: 12px; }
+    .ipc-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      letter-spacing: 0.18em; color: var(--copper-hi);
+      background: rgba(200,120,74,0.12); border: 1px solid rgba(200,120,74,0.3);
+      padding: 4px 10px; border-radius: 2px;
+    }
+    .ipc-name {
+      font-size: 13px; color: var(--text-3); font-weight: 300; margin-bottom: 20px;
+    }
+    .ipc-footer {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; gap: 16px;
+      border-top: 1px solid rgba(255,255,255,0.07); padding-top: 20px; margin-top: 8px;
+    }
+    .ipc-both { display: flex; flex-direction: column; gap: 8px; }
+    .ipc-both-item { display: flex; align-items: center; gap: 10px; }
+    .ipc-exchange {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      letter-spacing: 0.18em; color: var(--text-4); text-transform: uppercase;
+      width: 28px;
+    }
+    .ipc-val { font-size: 13px; color: var(--text-2); font-weight: 300; }
+    .ipc-sep { height: 1px; background: var(--line); width: 100%; }
+    .ipc-right { text-align: right; flex-shrink: 0; }
+    .ipc-price {
+      font-size: clamp(28px, 2.8vw, 38px); font-weight: 500;
+      letter-spacing: -0.03em; line-height: 1; text-align: right;
+      background: linear-gradient(180deg, #f5c9a8 0%, #c8784a 65%, #7a3e22 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .ipc-price.loading { color: var(--text-4); background: none; -webkit-background-clip: unset; background-clip: unset; }
+    .ipc-change { font-size: 12px; color: var(--text-3); text-align: right; margin-top: 4px; }
+    .ipc-change.positive { color: #4ade80; }
+    .ipc-change.negative { color: #f87171; }
+    .price-time { font-size: 10px; color: var(--text-4); margin-top: 4px; text-align: right; }
+
+    /* ── STATS BAR ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      margin-top: 48px;
+    }
+    .stat {
+      padding: 28px 0;
+      border-right: 1px solid var(--line);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px; font-weight: 500; color: var(--copper-hi);
+      letter-spacing: -0.02em;
+    }
+    .stat-lbl {
+      font-size: 12px; color: var(--text-3);
+      text-transform: uppercase; letter-spacing: 0.12em;
+      margin-top: 4px;
+    }
+    .stat-sub { font-size: 12px; color: var(--text-4); margin-top: 2px; }
+
+    /* ── INVESTORS MAIN ── */
+    .investors-main {
+      padding: 48px 96px 96px;
+    }
+    .investors-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* ── CATEGORY SIDEBAR ── */
+    .category-nav {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      border-right: 1px solid var(--line);
+      padding-right: 0;
+    }
+    .category-btn {
+      width: 100%;
+      background: none; border: none; cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 400;
+      color: var(--text-3);
+      text-align: left;
+      padding: 8px 16px 8px 0;
+      border-right: 2px solid transparent;
+      margin-right: -1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .category-btn:hover { color: var(--text-2); }
+    .category-btn.active {
+      color: var(--copper-hi);
+      border-right-color: var(--copper);
+      font-weight: 500;
+    }
+
+    /* ── CATEGORY SELECT (mobile) ── */
+    .category-select {
+      display: none;
+      width: 100%;
+      background: var(--ink-3);
+      color: var(--text);
+      border: 1px solid var(--line-2);
+      border-radius: 8px;
+      padding: 12px 40px 12px 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer;
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b4b7bd' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 14px;
+      margin-bottom: 24px;
+    }
+    .category-select:focus { outline: none; border-color: var(--copper); }
+    .category-select option { background: #1d2127; color: var(--text); }
+
+    /* ── FY FILTER ── */
+    .fy-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .fy-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-4); margin-right: 4px;
+    }
+    .fy-btn {
+      background: none; border: 1px solid var(--copper); cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+      color: var(--text-3);
+      padding: 5px 14px; border-radius: 999px;
+      transition: all 0.18s;
+    }
+    .fy-btn:hover { color: var(--text); border-color: var(--line-2); background: rgba(255,255,255,0.05); }
+    .fy-btn.active {
+      background: rgba(200,120,74,0.12);
+      border-color: rgba(200,120,74,0.4);
+      color: var(--copper-hi);
+    }
+    .fy-more-wrap { position: relative; }
+    .fy-more-btn { display: flex; align-items: center; gap: 4px; }
+    .fy-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: var(--bg-2, #1a1610);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 100;
+      min-width: 120px;
+    }
+    .fy-more-wrap:not(.open) .fy-dropdown { display: none; }
+    .fy-more-wrap.open .fy-dropdown { display: flex; }
+    .fy-dropdown .fy-btn { border-radius: 8px; text-align: left; width: 100%; }
+
+    /* ── CONTENT AREA ── */
+    .content-area { min-width: 0; }
+    .content-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .category-title {
+      font-size: 15px; font-weight: 500; color: var(--text);
+    }
+    .doc-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-4);
+    }
+
+    /* ── DOCUMENT LIST ── */
+    .doc-list { display: flex; flex-direction: column; gap: 1px; }
+    .doc-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .doc-row:hover {
+      background: rgba(200,120,74,0.07);
+      border-color: rgba(200,120,74,0.3);
+    }
+    .doc-row:hover .doc-title { color: var(--copper-hi); }
+    .doc-title {
+      flex: 1; font-size: 13px; font-weight: 400;
+      color: var(--text-2); line-height: 1.4;
+      transition: color 0.15s;
+    }
+    .doc-meta {
+      flex-shrink: 0; display: flex; align-items: center;
+      gap: 10px;
+    }
+    .doc-fy {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-4); background: var(--ink-3);
+      padding: 2px 7px; border-radius: 3px;
+    }
+    .doc-date { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-3); }
+    .doc-arrow {
+      flex-shrink: 0; color: var(--text-4);
+      transition: color 0.15s, transform 0.15s;
+    }
+    .doc-row:hover .doc-arrow { color: var(--copper); transform: translate(2px, -2px); }
+
+    .doc-empty {
+      padding: 48px 0; color: var(--text-4); font-size: 13px; text-align: center;
+    }
+
+    /* ── REG 46 DISCLOSURE PANEL ── */
+    #reg46Panel { display: none; }
+    .doc-row.doc-static { cursor: default; pointer-events: none; }
+    .doc-row.doc-static .doc-title { color: var(--text-4); font-style: italic; }
+
+    /* ── BOARD PANEL ── */
+    #boardPanel { display: none; }
+    .board-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .board-card {
+      background: var(--ink-3);
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+    .board-card-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--copper-hi); margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid rgba(200,120,74,0.2);
+    }
+    .board-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .board-card ul li {
+      font-size: 13px; color: var(--text-2); font-weight: 300;
+      display: flex; align-items: baseline; gap: 8px; line-height: 1.4;
+    }
+    .board-card ul li::before {
+      content: "—"; color: var(--text-4); font-size: 11px; flex-shrink: 0;
+    }
+    .board-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-4); margin-left: 4px;
+    }
+    .board-committee-item {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .board-committee-members {
+      font-size: 11px; color: var(--text-4); font-style: italic;
+      margin-left: 16px;
+    }
+
+    /* ── POLICIES PANEL ── */
+    #policiesPanel { display: none; }
+
+    /* ── GRIEVANCE SECTION ── */
+    .grievance-section {
+      padding: 0 96px 64px;
+      border-top: 1px solid var(--line);
+    }
+    .grievance-inner {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      padding: 24px 0;
+    }
+    .grievance-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--copper); flex-shrink: 0;
+    }
+    .grievance-rows {
+      display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+    }
+    .grievance-row {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text-2);
+    }
+    .grievance-row svg { flex-shrink: 0; color: var(--copper-hi); opacity: 0.7; }
+    .grievance-row a { color: var(--text-2); text-decoration: none; transition: color 0.15s; }
+    .grievance-row a:hover { color: var(--copper-hi); }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--ink-2);
+      border-top: 1px solid;
+      border-image: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.14) 15%, rgba(200,120,74,0.5) 50%, rgba(255,255,255,0.14) 85%, transparent 100%) 1;
+      padding: 56px 96px 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 64px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-brand img { height: 36px; width: auto; }
+    .footer-tagline {
+      font-size: 13px; line-height: 1.7;
+      color: var(--text-3); margin-top: 16px; max-width: 300px;
+    }
+    .footer-heading {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-4); margin-bottom: 20px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 14px; color: var(--text-3); text-decoration: none;
+      transition: color 0.18s;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-contact-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13px; color: var(--text-3);
+      margin-bottom: 14px;
+    }
+    .footer-contact-item svg { flex-shrink: 0; margin-top: 1px; color: var(--copper); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 28px;
+    }
+    .footer-copy { font-size: 12px; color: var(--text-4); }
+
+    /* ── MOBILE NAV ── */
+    .nav-icon-btn {
+      display: none; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      border: 1px solid rgba(200,120,74,0.5); color: var(--copper-hi);
+      background: rgba(200,120,74,0.1); text-decoration: none;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .nav-icon-btn:hover { background: rgba(200,120,74,0.22); border-color: var(--copper-hi); }
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center;
+      gap: 5px; cursor: pointer; padding: 7px 6px; background: none;
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+      color: var(--text-3); flex-shrink: 0;
+      transition: border-color 0.18s, background 0.18s, color 0.18s;
+    }
+    .nav-hamburger:hover { border-color: var(--copper); background: rgba(200,120,74,0.08); color: var(--copper-hi); }
+    .nav-hamburger span { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; }
+    .mobile-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      z-index: 299; opacity: 0; pointer-events: none; transition: opacity 0.35s;
+    }
+    .mobile-overlay.open { opacity: 1; pointer-events: all; }
+    .mobile-nav {
+      position: fixed; top: 0; right: 0; width: 280px; height: 100dvh;
+      background: rgba(10,11,13,0.97);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-left: 1px solid rgba(255,255,255,0.08);
+      z-index: 300; transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; flex-direction: column; overflow-y: auto;
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.07); flex-shrink: 0;
+    }
+    .mobile-nav-logo { height: 26px; width: auto; }
+    .mobile-nav-close {
+      background: none; border: none; cursor: pointer; color: var(--text-3);
+      padding: 6px; display: flex; align-items: center; border-radius: 6px;
+      transition: color 0.18s, background 0.18s;
+    }
+    .mobile-nav-close:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .mobile-nav-links { display: flex; flex-direction: column; flex: 1; padding: 8px 0; }
+    .mobile-nav-links a {
+      font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 400;
+      color: var(--text-2); text-decoration: none;
+      padding: 15px 24px; border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: color 0.18s, background 0.18s, padding-left 0.2s;
+    }
+    .mobile-nav-links a:first-child { border-top: 1px solid rgba(255,255,255,0.04); }
+    .mobile-nav-links a:hover { color: var(--copper-hi); background: rgba(200,120,74,0.07); padding-left: 30px; }
+    .mobile-nav-links a.active { color: var(--copper-hi); }
+    .mobile-nav-cta { padding: 20px; flex-shrink: 0; }
+    .mobile-nav-cta a {
+      display: block; text-align: center; padding: 13px 24px; border-radius: 6px;
+      border: 1px solid rgba(200,120,74,0.4); background: rgba(200,120,74,0.1);
+      color: var(--copper-hi); font-weight: 500; font-size: 15px;
+      font-family: 'Space Grotesk', sans-serif; text-decoration: none;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .mobile-nav-cta a:hover { background: rgba(200,120,74,0.2); border-color: rgba(200,120,74,0.6); }
+
+    /* ── PAGE TRANSITIONS ── */
+    #swup { transition: opacity 0.35s ease; }
+    html.is-animating #swup { opacity: 0; }
+
+    /* Dot grid pattern for investors hero */
+    .page-hero.grid-bg::before {
+      background-image:
+        radial-gradient(ellipse 70% 50% at 50% 50%, rgba(180,183,189,0.05) 0%, transparent 100%),
+        radial-gradient(circle, rgba(180,183,189,0.45) 1px, transparent 1px);
+      background-size: auto, 28px 28px;
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, black 12%, black 100%),
+        linear-gradient(to right, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.85) 60%, black 85%);
+      mask-composite: intersect;
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, black 12%, black 100%),
+        linear-gradient(to right, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.85) 60%, black 85%);
+      -webkit-mask-composite: destination-in;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .page-hero { padding: 148px 48px 0; }
+      .investors-main { padding: 48px 48px 80px; }
+      .site-footer { padding: 48px 48px 28px; }
+      .grievance-section { padding: 0 48px 56px; }
+    }
+    @media (max-width: 700px) {
+      .site-nav { padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+      .nav-links { display: none; }
+      .page-hero { padding: 120px 24px 0; }
+      .hero-layout { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .stat { border-right: none; border-top: 1px solid var(--line); }
+      .investors-main { padding: 32px 24px 64px; }
+      .investors-layout { grid-template-columns: 1fr; }
+      .category-nav { display: none; }
+      .category-select { display: block; }
+      .site-footer { padding: 40px 24px 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .doc-meta { display: none; }
+      .board-cards { grid-template-columns: 1fr; }
+      .nav-hamburger { display: flex; }
+      .nav-icon-btn { display: inline-flex; }
+      .nav-cta { display: none; }
+      .grievance-section { padding: 0 24px 48px; }
+      .grievance-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .grievance-rows { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<aside class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-header">
+    <img src="bonlon-logo-200px.png" alt="BC Power Controls" class="mobile-nav-logo">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="trading.html">Trading</a>
+    <a href="investors.html" class="active">Investors</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="mobile-nav-cta">
+    <a href="contact.html">Contact us →</a>
+  </div>
+</aside>
+
+<!-- ── NAVIGATION ── -->
+<nav class="site-nav">
+  <div class="nav-logo">
+    <a href="index.html"><img src="bonlon-logo-200px.png" alt="BC Power Controls Limited"></a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="trading.html">Trading</a></li>
+    <li class="nav-investors">
+      <a href="investors.html" class="active">Investors <span class="nav-chevron"></span></a>
+      <div class="investors-dropdown">
+        <div class="idd-cols">
+          <div class="idd-col">
+            <a href="investors.html" class="idd-col-header">Investor Relations <span>→</span></a>
+            <div class="idd-label">Financial Reporting</div>
+            <div class="idd-group"><ul>
+              <li><a href="#financial-results">Financial Results</a></li>
+              <li><a href="#annual-reports">Annual Report</a></li>
+              <li><a href="#subsidiary-results">Financial Results for Subsidiaries</a></li>
+              <li><a href="#annual-return">Annual Return</a></li>
+            </ul></div>
+          </div>
+          <div class="idd-col">
+            <div class="idd-label">Corporate Governance</div>
+            <div class="idd-group"><ul>
+              <li><a href="#corporate-governance">Corporate Governance Report</a></li>
+              <li><a href="#board-of-directors">Board of Directors &amp; Committees</a></li>
+              <li><a href="#policies">Policies</a></li>
+              <li><a href="#code-of-conduct">Code of Conduct</a></li>
+              <li><a href="#certificates-reports">Certificates &amp; Reports</a></li>
+            </ul></div>
+          </div>
+          <div class="idd-col">
+            <div class="idd-label">Shareholder Information</div>
+            <div class="idd-group"><ul>
+              <li><a href="#shareholders-list">Shareholders List</a></li>
+              <li><a href="#corporate-announcements">Corporate Announcements</a></li>
+              <li><a href="#general-meetings-postal-ballot">General Meetings &amp; Postal Ballot</a></li>
+              <li><a href="#board-meetings">Notice &amp; Outcome of Board Meetings</a></li>
+              <li><a href="#newspaper-ads">Newspaper Advertisement</a></li>
+              <li><a href="#other-compliances">Other Compliances</a></li>
+            </ul></div>
+          </div>
+        </div>
+        <div class="idd-footer">
+          <a href="#reg46-disclosures" class="idd-footer-link">Disclosures required under Regulation 46 of SEBI <span>→</span></a>
+        </div>
+      </div>
+    </li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="contact.html" class="nav-cta">Contact us</a>
+    <a href="contact.html" class="nav-icon-btn" aria-label="Contact us">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="swup">
+
+<!-- ── PAGE HERO ── -->
+<section class="page-hero grid-bg vignette">
+  <div class="page-hero-inner">
+    <div class="hero-layout">
+      <div class="hero-text">
+        <div class="eyebrow"><span class="dot"></span>Investor Relations</div>
+        <h1 class="section-title" style="font-size:clamp(40px,5.5vw,72px);margin-top:20px;">
+          Investor's <span class="copper-text">Corner.</span>
+        </h1>
+        <p class="page-hero-sub">
+          Financial results, regulatory filings, corporate governance documents, and shareholder information for <em>BC Power Controls Limited</em> — listed on BSE and NSE.
+        </p>
+      </div>
+
+      <!-- Share price card -->
+      <div class="price-strip">
+        <div class="investors-price-card">
+          <div class="ipc-top">
+            <span class="ipc-pill">BCPOWER</span>
+          </div>
+          <div class="ipc-name">BC Power Controls Ltd</div>
+          <div class="ipc-footer">
+            <div class="ipc-both">
+              <div class="ipc-both-item"><span class="ipc-exchange">NSE</span><span class="ipc-val" id="inv-nse">—</span></div>
+              <div class="ipc-sep"></div>
+              <div class="ipc-both-item"><span class="ipc-exchange">BSE</span><span class="ipc-val" id="inv-bse">—</span></div>
+            </div>
+            <div class="ipc-right">
+              <div class="ipc-price loading" id="inv-price">—</div>
+              <div class="ipc-change neutral" id="inv-change">—</div>
+              <div class="price-time" id="inv-time"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /.hero-layout -->
+
+    <!-- Stats bar -->
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-val">BSE &amp; NSE</div>
+        <div class="stat-lbl">Listed On</div>
+        <div class="stat-sub">Both exchanges</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">BCPOWER</div>
+        <div class="stat-lbl">Ticker Symbol</div>
+        <div class="stat-sub">NSE &amp; BSE</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">Reg. 46</div>
+        <div class="stat-lbl">SEBI Compliant</div>
+        <div class="stat-sub">LODR Regulations, 2015</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">CIN</div>
+        <div class="stat-lbl">Company Identity</div>
+        <div class="stat-sub">To be updated</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── INVESTORS MAIN ── -->
+<section class="investors-main">
+
+  <div class="investors-layout">
+
+    <!-- Left: category sidebar -->
+    <nav class="category-nav" id="categoryNav">
+      <button class="category-btn" data-tab="reg46-disclosures">Disclosures — Reg. 46 of SEBI</button>
+      <button class="category-btn active" data-tab="financial-results">Financial Results</button>
+      <button class="category-btn" data-tab="annual-reports">Annual Report</button>
+      <button class="category-btn" data-tab="shareholders-list">Shareholders List</button>
+      <button class="category-btn" data-tab="corporate-governance">Corporate Governance Report</button>
+      <button class="category-btn" data-tab="corporate-announcements">Corporate Announcements</button>
+      <button class="category-btn" data-tab="general-meetings-postal-ballot">General Meetings &amp; Postal Ballot</button>
+      <button class="category-btn" data-tab="board-meetings">Notice &amp; Outcome of Board Meetings</button>
+      <button class="category-btn" data-tab="board-of-directors">Board of Directors &amp; Committees</button>
+      <button class="category-btn" data-tab="policies">Policies</button>
+      <button class="category-btn" data-tab="code-of-conduct">Code of Conduct</button>
+      <button class="category-btn" data-tab="certificates-reports">Certificates &amp; Reports</button>
+      <button class="category-btn" data-tab="annual-return">Annual Return</button>
+      <button class="category-btn" data-tab="newspaper-ads">Newspaper Advertisement</button>
+      <button class="category-btn" data-tab="subsidiary-results">Financial Results for Subsidiaries</button>
+      <button class="category-btn" data-tab="other-compliances">Other Compliances</button>
+    </nav>
+
+    <!-- Right: content area -->
+    <div class="content-area">
+
+      <!-- Category select (mobile only) -->
+      <select class="category-select" id="categorySelect">
+        <option value="reg46-disclosures">Disclosures — Reg. 46 of SEBI</option>
+        <option value="financial-results" selected>Financial Results</option>
+        <option value="annual-reports">Annual Report</option>
+        <option value="shareholders-list">Shareholders List</option>
+        <option value="corporate-governance">Corporate Governance Report</option>
+        <option value="corporate-announcements">Corporate Announcements</option>
+        <option value="general-meetings-postal-ballot">General Meetings &amp; Postal Ballot</option>
+        <option value="board-meetings">Notice &amp; Outcome of Board Meetings</option>
+        <option value="board-of-directors">Board of Directors &amp; Committees</option>
+        <option value="policies">Policies</option>
+        <option value="code-of-conduct">Code of Conduct</option>
+        <option value="certificates-reports">Certificates &amp; Reports</option>
+        <option value="annual-return">Annual Return</option>
+        <option value="newspaper-ads">Newspaper Advertisement</option>
+        <option value="subsidiary-results">Financial Results for Subsidiaries</option>
+        <option value="other-compliances">Other Compliances</option>
+      </select>
+
+      <!-- FY filter (hidden for special panels) -->
+      <div class="fy-bar" id="fyBar">
+        <span class="fy-label">FY</span>
+        <button class="fy-btn active" data-fy="all">All</button>
+        <button class="fy-btn" data-fy="FY 2025-26">FY 25-26</button>
+        <button class="fy-btn" data-fy="FY 2024-25">FY 24-25</button>
+        <button class="fy-btn" data-fy="FY 2023-24">FY 23-24</button>
+        <button class="fy-btn" data-fy="FY 2022-23">FY 22-23</button>
+        <button class="fy-btn" data-fy="FY 2021-22">FY 21-22</button>
+        <div class="fy-more-wrap" id="fyMoreWrap">
+          <button class="fy-btn fy-more-btn" id="fyMoreBtn" aria-expanded="false">More ▾</button>
+          <div class="fy-dropdown" id="fyDropdown">
+            <button class="fy-btn" data-fy="FY 2020-21">FY 20-21</button>
+            <button class="fy-btn" data-fy="FY 2019-20">FY 19-20</button>
+            <button class="fy-btn" data-fy="FY 2018-19">FY 18-19</button>
+            <button class="fy-btn" data-fy="FY 2017-18">FY 17-18</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content header (hidden for special panels) -->
+      <div class="content-header" id="contentHeader">
+        <span class="category-title" id="categoryTitle">Financial Results</span>
+        <span class="doc-count" id="docCount">0 documents</span>
+      </div>
+
+      <!-- Standard doc list (shown for most tabs) -->
+      <div class="doc-list" id="docList">
+        <div class="doc-empty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          <div style="margin-top:12px;">No documents uploaded yet.</div>
+        </div>
+      </div>
+
+      <!-- ── BOARD OF DIRECTORS PANEL ── -->
+      <div id="boardPanel">
+        <div class="content-header">
+          <span class="category-title">Board of Directors &amp; Committees</span>
+        </div>
+        <div class="board-cards">
+          <div class="board-card">
+            <div class="board-card-title">Board of Directors</div>
+            <ul>
+              <li>
+                <span>[Director Name — To Be Updated]<span class="board-role">MD</span></span>
+              </li>
+              <li>
+                <span>[Director Name — To Be Updated]<span class="board-role">WTD</span></span>
+              </li>
+              <li>
+                <span>[Director Name — To Be Updated]<span class="board-role">NED</span></span>
+              </li>
+              <li>
+                <span>[Director Name — To Be Updated]<span class="board-role">Independent</span></span>
+              </li>
+              <li>
+                <span>[Director Name — To Be Updated]<span class="board-role">Independent</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="board-card">
+            <div class="board-card-title">Committees</div>
+            <ul>
+              <li>
+                <div class="board-committee-item">
+                  <span>Audit Committee</span>
+                  <span class="board-committee-members">[Members — To Be Updated]</span>
+                </div>
+              </li>
+              <li>
+                <div class="board-committee-item">
+                  <span>Nomination &amp; Remuneration Committee</span>
+                  <span class="board-committee-members">[Members — To Be Updated]</span>
+                </div>
+              </li>
+              <li>
+                <div class="board-committee-item">
+                  <span>Stakeholders' Relationship Committee</span>
+                  <span class="board-committee-members">[Members — To Be Updated]</span>
+                </div>
+              </li>
+              <li>
+                <div class="board-committee-item">
+                  <span>Risk Management Committee</span>
+                  <span class="board-committee-members">[Members — To Be Updated]</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── POLICIES PANEL ── -->
+      <div id="policiesPanel">
+        <div class="content-header">
+          <span class="category-title">Policies</span>
+          <span class="doc-count">7 policies</span>
+        </div>
+        <div class="doc-list">
+          <div class="doc-row doc-static">
+            <div class="doc-title">Code of Conduct for Board Members and Senior Management</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Vigil Mechanism / Whistle Blower Policy</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Related Party Transaction Policy</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Risk Management Policy</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Dividend Distribution Policy</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Nomination &amp; Remuneration Policy</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Policy on Preservation of Documents</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── REG 46 STATIC PANEL ── -->
+      <div id="reg46Panel">
+        <div class="content-header" style="margin-bottom:20px;">
+          <span class="category-title" style="font-size:13px;color:var(--text-3);font-weight:400;">Disclosures required under Regulation 46 of SEBI (LODR) Regulations, 2015</span>
+        </div>
+        <div class="doc-list">
+          <div class="doc-row doc-static">
+            <div class="doc-title">Details of Business</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Terms &amp; Conditions of Appointment of Independent Directors</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Composition of Various Committees of Board of Directors</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Code of Conduct for Board of Directors and Senior Management Personnel</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Details of Establishment of Vigil Mechanism / Whistle Blower Policy</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Criteria of Making Payments to Non-Executive Directors</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Policy on Dealing with Related Party Transactions</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Policy for Determining Material Subsidiaries</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Details of Familiarization Programmes Imparted to Independent Directors</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <a href="#grievance" class="doc-row">
+            <div class="doc-title">Email address for grievance redressal and other relevant details</div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="#grievance" class="doc-row">
+            <div class="doc-title">Contact information of designated officials responsible for assisting and handling investor grievances</div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="#board-meetings" class="doc-row" id="dropLinkBoardMeetings">
+            <div class="doc-title">Notice of meeting of the board of directors where financial results shall be discussed</div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="#financial-results" class="doc-row" id="dropLinkFinancialResults">
+            <div class="doc-title">Financial results, on conclusion of the meeting of the board of directors where the financial results were approved</div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="#annual-reports" class="doc-row" id="dropLinkAnnualReports">
+            <div class="doc-title">Complete copy of the annual report including balance sheet, profit and loss account, directors report, corporate governance report etc.</div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="#shareholders-list" class="doc-row" id="dropLinkShareholdingPattern">
+            <div class="doc-title">Shareholding pattern</div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="#subsidiary-results" class="doc-row" id="dropLinkSubsidiaryResults">
+            <div class="doc-title">Financial statements of subsidiary</div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <div class="doc-row doc-static">
+            <div class="doc-title">Annual return as provided under section 92 of the Companies Act, 2013 and the rules made thereunder</div>
+            <div class="doc-meta"><span class="doc-fy" style="color:var(--text-4);font-style:italic;">Coming soon</span></div>
+            <svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.content-area -->
+  </div><!-- /.investors-layout -->
+
+</section>
+
+<!-- ── INVESTOR GRIEVANCES CONTACT ── -->
+<section class="grievance-section" id="grievance">
+  <div class="grievance-inner">
+    <div class="grievance-label">For Investor Grievances</div>
+    <div class="grievance-rows">
+      <div class="grievance-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>[Compliance Officer Name] &mdash; Company Secretary &amp; Compliance Officer</span>
+      </div>
+      <div class="grievance-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.59a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>[Phone — To Be Updated]</span>
+      </div>
+      <div class="grievance-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:cs@bcpowercontrols.com">cs@bcpowercontrols.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer" id="contact">
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <img src="bonlon-logo-200px.png" alt="BC Power Controls">
+      <p class="footer-tagline">
+        BC Power Controls Limited — listed on NSE &amp; BSE. Committed to transparency, governance, and long-term shareholder value.
+      </p>
+    </div>
+
+    <div>
+      <div class="footer-heading">Contact us</div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>[Registered Address — To Be Updated]</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.59a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>[Phone — To Be Updated]</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>info@bcpowercontrols.com</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">&copy; 2026 BC Power Controls Limited. All rights reserved.</span>
+    <span class="footer-copy">bcpowercontrols.com</span>
+  </div>
+</footer>
+
+</div><!-- /#swup -->
+
+<script>
+(function() {
+  /* ── STATE ── */
+  var activeTab = 'financial-results';
+  var activeFY  = 'all';
+
+  /* Tabs that use a special non-standard panel */
+  var SPECIAL_TABS = {
+    'reg46-disclosures':  'reg46Panel',
+    'board-of-directors': 'boardPanel',
+    'policies':           'policiesPanel'
+  };
+
+  /* Documents data — populate with real data later */
+  var documents = {
+    'financial-results': [],
+    'annual-reports': [],
+    'subsidiary-results': [],
+    'annual-return': [],
+    'corporate-governance': [],
+    'code-of-conduct': [],
+    'certificates-reports': [],
+    'shareholders-list': [],
+    'corporate-announcements': [],
+    'general-meetings-postal-ballot': [],
+    'board-meetings': [],
+    'newspaper-ads': [],
+    'other-compliances': []
+  };
+
+  /* ── RENDER DOC LIST ── */
+  function render() {
+    var docs = (documents[activeTab] || []);
+    var filtered = activeFY === 'all'
+      ? docs
+      : docs.filter(function(d) { return !d.fy || d.fy === activeFY; });
+
+    var count = document.getElementById('docCount');
+    count.textContent = filtered.length + ' document' + (filtered.length !== 1 ? 's' : '');
+
+    var list = document.getElementById('docList');
+    if (filtered.length === 0) {
+      list.innerHTML = '<div class="doc-empty">'
+        + '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">'
+        + '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>'
+        + '<polyline points="14 2 14 8 20 8"/>'
+        + '<line x1="16" y1="13" x2="8" y2="13"/>'
+        + '<line x1="16" y1="17" x2="8" y2="17"/>'
+        + '<polyline points="10 9 9 9 8 9"/>'
+        + '</svg>'
+        + '<div style="margin-top:12px;">No documents uploaded yet.</div>'
+        + '</div>';
+      return;
+    }
+
+    list.innerHTML = filtered.map(function(doc) {
+      return '<a class="doc-row" href="' + doc.url + '" target="_blank" rel="noopener noreferrer">'
+        + '<div class="doc-title">' + doc.title + '</div>'
+        + '<div class="doc-meta">'
+        + (doc.fy ? '<span class="doc-fy">' + doc.fy + '</span>' : '')
+        + (doc.date ? '<span class="doc-date">' + doc.date + '</span>' : '')
+        + '</div>'
+        + '<svg class="doc-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'
+        + '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>'
+        + '</svg>'
+        + '</a>';
+    }).join('');
+  }
+
+  /* ── TAB SWITCHING ── */
+  function switchTab(tab) {
+    var btn = document.querySelector('.category-btn[data-tab="' + tab + '"]');
+    if (!btn) return;
+    activeTab = tab;
+
+    document.querySelectorAll('.category-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('categoryTitle').textContent = btn.textContent.trim();
+    document.getElementById('categorySelect').value = tab;
+    history.replaceState(null, '', '#' + tab);
+
+    var specialPanelId = SPECIAL_TABS[tab];
+
+    /* Hide all special panels */
+    ['reg46Panel', 'boardPanel', 'policiesPanel'].forEach(function(id) {
+      document.getElementById(id).style.display = 'none';
+    });
+
+    /* Show/hide standard elements */
+    var isSpecial = !!specialPanelId;
+    document.getElementById('fyBar').style.display       = isSpecial ? 'none' : '';
+    document.getElementById('docList').style.display     = isSpecial ? 'none' : '';
+    document.getElementById('contentHeader').style.display = isSpecial ? 'none' : '';
+
+    if (isSpecial) {
+      document.getElementById(specialPanelId).style.display = 'block';
+    } else {
+      render();
+    }
+  }
+
+  /* ── NAV EVENTS ── */
+  document.getElementById('categoryNav').addEventListener('click', function(e) {
+    var btn = e.target.closest('.category-btn');
+    if (!btn) return;
+    switchTab(btn.dataset.tab);
+  });
+
+  document.getElementById('categorySelect').addEventListener('change', function(e) {
+    switchTab(e.target.value);
+  });
+
+  /* Reg46 internal links should switch tab rather than scroll */
+  ['dropLinkBoardMeetings','dropLinkFinancialResults','dropLinkAnnualReports','dropLinkShareholdingPattern','dropLinkSubsidiaryResults'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      var targetTab = el.getAttribute('href').slice(1);
+      switchTab(targetTab);
+    });
+  });
+
+  /* ── DEEP-LINK ON LOAD ── */
+  var hashTab = location.hash.slice(1);
+  if (hashTab && document.querySelector('.category-btn[data-tab="' + hashTab + '"]')) {
+    switchTab(hashTab);
+  } else {
+    switchTab('financial-results');
+  }
+
+  window.addEventListener('hashchange', function() {
+    var h = location.hash.slice(1);
+    if (h && document.querySelector('.category-btn[data-tab="' + h + '"]')) switchTab(h);
+  });
+
+  /* ── FY FILTER ── */
+  var fyMoreWrap = document.getElementById('fyMoreWrap');
+  var fyMoreBtn  = document.getElementById('fyMoreBtn');
+
+  fyMoreBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    fyMoreWrap.classList.toggle('open');
+    fyMoreBtn.setAttribute('aria-expanded', fyMoreWrap.classList.contains('open'));
+  });
+
+  document.addEventListener('click', function() {
+    fyMoreWrap.classList.remove('open');
+    fyMoreBtn.setAttribute('aria-expanded', 'false');
+  });
+
+  document.getElementById('fyBar').addEventListener('click', function(e) {
+    var btn = e.target.closest('.fy-btn');
+    if (!btn || btn === fyMoreBtn) return;
+    document.querySelectorAll('.fy-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    activeFY = btn.dataset.fy;
+    if (btn.closest('#fyDropdown')) {
+      fyMoreBtn.textContent = btn.textContent + ' ▾';
+      fyMoreBtn.classList.add('active');
+    } else {
+      fyMoreBtn.textContent = 'More ▾';
+    }
+    fyMoreWrap.classList.remove('open');
+    render();
+  });
+
+  /* ── SHARE PRICE ── */
+  var CACHE_KEY = 'bcpower_prices';
+
+  function fetchQuoteData(symbol) {
+    var url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + symbol + '?interval=1d&range=2d';
+    var proxies = [
+      { src: 'https://corsproxy.io/?' + encodeURIComponent(url),                                wrap: false },
+      { src: 'https://api.allorigins.win/get?url=' + encodeURIComponent(url),                   wrap: true  },
+      { src: 'https://corsproxy.io/?' + encodeURIComponent(url.replace('query1','query2')),     wrap: false },
+      { src: 'https://api.allorigins.win/get?url=' + encodeURIComponent(url.replace('query1','query2')), wrap: true }
+    ];
+    return proxies.reduce(function(chain, p) {
+      return chain.catch(function() {
+        return fetch(p.src, { signal: AbortSignal.timeout(8000) })
+          .then(function(res) {
+            if (!res.ok) throw new Error('bad');
+            return res.json();
+          })
+          .then(function(raw) {
+            var json = p.wrap ? JSON.parse(raw.contents) : raw;
+            var meta = json && json.chart && json.chart.result && json.chart.result[0] && json.chart.result[0].meta;
+            if (!meta || !meta.regularMarketPrice) throw new Error('no price');
+            return {
+              price: meta.regularMarketPrice,
+              prev:  meta.chartPreviousClose || meta.regularMarketPreviousClose || meta.previousClose || meta.regularMarketPrice
+            };
+          });
+      });
+    }, Promise.reject());
+  }
+
+  function applyPrices(data) {
+    var nse = data.nse, bse = data.bse;
+    var fmt = function(v) { return v != null ? '₹' + Number(v).toFixed(2) : '—'; };
+
+    document.getElementById('inv-nse').textContent = fmt(nse && nse.price);
+    document.getElementById('inv-bse').textContent = fmt(bse && bse.price);
+
+    var best = (!bse || !bse.price || (nse && nse.price && nse.price >= bse.price)) ? nse : bse;
+    var priceEl  = document.getElementById('inv-price');
+    var changeEl = document.getElementById('inv-change');
+    var timeEl   = document.getElementById('inv-time');
+
+    if (!best || !best.price) {
+      priceEl.textContent = 'Unavailable'; priceEl.classList.add('loading');
+      changeEl.textContent = ''; changeEl.className = 'ipc-change neutral';
+      timeEl.textContent = 'Live data unavailable — see Yahoo Finance';
+      return;
+    }
+
+    var chg  = best.price - best.prev;
+    var pct  = chg / best.prev * 100;
+    var sign = chg >= 0 ? '+' : '';
+    priceEl.textContent = fmt(best.price);
+    priceEl.classList.remove('loading');
+    changeEl.textContent = sign + chg.toFixed(2) + '  (' + sign + pct.toFixed(2) + '%)';
+    changeEl.className = 'ipc-change ' + (chg >= 0 ? 'positive' : 'negative');
+
+    var ts  = data.updatedAt ? new Date(data.updatedAt) : new Date();
+    var mos = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    timeEl.textContent = 'Updated ' + ts.getDate() + ' ' + mos[ts.getMonth()] + ', ' + ts.getHours() + ':' + String(ts.getMinutes()).padStart(2,'0') + ' IST';
+  }
+
+  function fetchPrices() {
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch(e) {}
+    if (cached) applyPrices(cached);
+
+    Promise.all([
+      fetchQuoteData('BCPOWER.NS').catch(function() { return null; }),
+      fetchQuoteData('BCPOWER.BO').catch(function() { return null; })
+    ]).then(function(results) {
+      var nse = results[0], bse = results[1];
+      var merged = {
+        nse: nse || (cached && cached.nse) || null,
+        bse: bse || (cached && cached.bse) || null,
+        updatedAt: Date.now()
+      };
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(merged)); } catch(e) {}
+      applyPrices(merged);
+    });
+  }
+
+  fetchPrices();
+})();
+</script>
+
+<script>
+  /* ── SCROLL NAV ── */
+  var nav = document.querySelector('.site-nav');
+  window.addEventListener('scroll', function() {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+</script>
+
+<script>
+  /* ── MOBILE HAMBURGER ── */
+  (function() {
+    var hamburger = document.getElementById('navHamburger');
+    var overlay   = document.getElementById('mobileOverlay');
+    var sidebar   = document.getElementById('mobileNav');
+    var closeBtn  = document.getElementById('mobileNavClose');
+    if (!hamburger) return;
+    function openNav()  { sidebar.classList.add('open');    overlay.classList.add('open');    document.body.style.overflow = 'hidden'; }
+    function closeNav() { sidebar.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow = ''; }
+    hamburger.addEventListener('click', openNav);
+    overlay.addEventListener('click', closeNav);
+    closeBtn.addEventListener('click', closeNav);
+  })();
+</script>
+
+<script>
+  /* ── INVESTORS DROPDOWN (click-toggle on mobile) ── */
+  (function() {
+    var wrap = document.querySelector('.nav-investors');
+    if (!wrap) return;
+    wrap.querySelector(':scope > a').addEventListener('click', function(e) {
+      e.preventDefault();
+      wrap.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!wrap.contains(e.target)) wrap.classList.remove('open');
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') wrap.classList.remove('open');
+    });
+    wrap.querySelectorAll('.investors-dropdown a').forEach(function(a) {
+      a.addEventListener('click', function() { wrap.classList.remove('open'); });
+    });
+  })();
+</script>
+
+<script src="https://unpkg.com/swup@4/dist/Swup.umd.min.js"></script>
+<script src="https://unpkg.com/@swup/scripts-plugin@2/dist/SwupScriptsPlugin.umd.min.js"></script>
+<script>
+  (function() {
+    if (window._swupInit) return;
+    window._swupInit = true;
+    var swup = new Swup({ plugins: [new SwupScriptsPlugin()] });
+    function updateNavActive() {
+      var page = window.location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('.nav-links a, .mobile-nav-links a').forEach(function(a) {
+        a.classList.toggle('active', a.getAttribute('href') === page);
+      });
+    }
+    swup.hooks.on('page:view', function() {
+      window.scrollTo(0, 0);
+      updateNavActive();
+    });
+  })();
+</script>
+
+</body>
+</html>
